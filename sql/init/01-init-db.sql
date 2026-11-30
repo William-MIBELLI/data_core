@@ -1,0 +1,4 @@
+CREATE DATABASE staging_db;
+CREATE DATABASE omega_bi;
+CREATE DATABASE metabase_db;
+CREATE DATABASE airflow_db;

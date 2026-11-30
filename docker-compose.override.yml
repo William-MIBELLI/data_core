@@ -1,0 +1,25 @@
+services:
+  postgres:
+    volumes:
+      - ./sql/init/02-init-fluxpro.sql:/docker-entrypoint-initdb.d/02-init-fluxpro.sql:ro
+      - ./fixtures:/fixtures:ro
+
+  adminer:
+    image: adminer:latest
+    container_name: datacore_adminer
+    restart: unless-stopped
+    ports:
+      - "8081:8080"
+    depends_on:
+      - postgres
+    networks:
+      - datacore_net
+
+  # --- SOURCE SIMULÉE (API FLASK À SCRAPER) ---
+  transflow-api:
+    build: ./fixtures/transflow_api
+    container_name: transflow_api
+    ports:
+      - "5050:5050"
+    networks:
+      - datacore_net
