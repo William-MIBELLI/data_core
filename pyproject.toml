@@ -10,6 +10,7 @@ requires-python = ">=3.12,<3.13"
 dependencies = [
     "boto3>=1.44.17",
     "fastapi>=0.165.0",
+    "psycopg[binary]>=3.3.9",
     "python-dotenv>=1.2.4",
 ]
 

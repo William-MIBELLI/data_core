@@ -3,6 +3,7 @@ from datetime import datetime
 from pathlib import Path
 
 from src.config import BRONZE_BUCKET, FIXTURES_DIR
+from src.utils.logger import setup_logging
 from src.utils.s3_client import ensure_bucket_exist, get_client, upload_file
 
 logger = logging.getLogger(__name__)
@@ -55,7 +56,5 @@ def extract_clients(
 
 
 if __name__ == "__main__":
-    logging.basicConfig(
-        level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s"
-    )
+    setup_logging()
     extract_clients()

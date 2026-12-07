@@ -60,7 +60,7 @@ def set_bucket_retention(bucket_name: str, client: S3Client, days: int = 30) -> 
                     "ID": f"expire-after-{days}-days",
                     "Status": "Enabled",
                     "Expiration": {"Days": days},
-                    "Filter": {"Prefix": ""}
+                    "Filter": {"Prefix": ""},
                 }
             ]
         },
@@ -72,3 +72,15 @@ def upload_file(client: S3Client, path: Path, bucket_name: str, storage_name: st
     with open(path, "rb") as f:
         client.upload_fileobj(f, bucket_name, storage_name)
 
+
+def upload_bytes(
+    client: S3Client,
+    bucket_name: str,
+    storage_key: str,
+    data: bytes,
+    content_type: str = "application/octet-stream",
+) -> None:
+    """Charge les données binaires dans le bucket"""
+    client.put_object(
+        Bucket=bucket_name, Key=storage_key, Body=data, ContentType=content_type
+    )
