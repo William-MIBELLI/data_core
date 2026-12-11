@@ -21,7 +21,7 @@ def extract_clients(
     source_dir: Path = FIXTURES_DIR / "clients_fichiers",
 ):
     """Extrait les fichiers CSV du dossier fixtures/clients_fichiers"""
-    
+    logger.info("Starting client extraction")
     if not source_dir.exists():
         raise FileNotFoundError(f"Source directory not found :  {source_dir}")
     

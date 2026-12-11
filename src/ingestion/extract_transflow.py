@@ -15,6 +15,7 @@ RESOURCES = ("transporteurs", "livraisons", "tournees")
 
 def fetch_resource(ressource: str, session: Session):
     """Télécharge les données depuis l'API Transflow, gère la pagination automatiquement"""
+    logger.info(f"Starting fetch {ressource}")
     api_endpoint = f"{TRANSFLOW_API_ENDPOINT.rstrip('/')}/{ressource}"
     data = []
     current_page = 1
@@ -50,6 +51,7 @@ def extract_transflow_api(
     api_key: str = TRANSFLOW_API_KEY,
 ):
     """Télécharge les données depuis l'API et les insère dans le bucket"""
+    logger.info("Starting Transflow API extraction")
     if not api_key:
         raise ValueError("Transflow API KEY is missing")
 
@@ -60,7 +62,7 @@ def extract_transflow_api(
 
     total_data_uploaded = 0
     with requests.Session() as session:
-        session.headers.update({"X-API-Key": TRANSFLOW_API_KEY})
+        session.headers.update({"X-API-Key": api_key})
         for r in RESOURCES:
             data = fetch_resource(ressource=r, session=session)
             s3_key = build_s3_key(resource_name=r, run_date=run_date)
@@ -71,9 +73,10 @@ def extract_transflow_api(
                 data=json.dumps(data, ensure_ascii=False).encode("utf-8"),
                 storage_key=s3_key,
             )
-            logger.info(f"{r} uploaded : {len(data)}")
+            logger.debug(f"{r} uploaded : {len(data)}")
             total_data_uploaded += len(data)
 
+    logger.info(f"Transflow API extraction successfully done, {total_data_uploaded} data uploaded")
     return total_data_uploaded
 
 

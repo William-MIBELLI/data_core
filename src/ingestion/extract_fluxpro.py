@@ -64,6 +64,8 @@ def extract_fluxpro_db(
     db_name: str = FLUXPRO_DB,
 ):
     """Fonction principale d'extraction des données de la base de donnée FluxPro"""
+    
+    logger.info("Starting fluxpro db extraction")
     with get_connection(db_name=db_name) as conn:
         tables = get_tables(conn=conn)
         
@@ -85,14 +87,13 @@ def extract_fluxpro_db(
                 storage_key=storage_key,
                 content_type="text/csv"
             )
-            logger.info(f"{table} processing done")
+            logger.debug(f"{table} processing done")
             uploaded_tables += 1
 
+    logger.info(f"Fluxpro extraction successfully done, {uploaded_tables} tables extracted")
     return uploaded_tables
 
 
 if __name__ == "__main__":
     setup_logging()
-    uploaded_tables = extract_fluxpro_db()
-    logger.info("-" * 25)
-    logger.info(f"{uploaded_tables} tables successfully uploaded")
+    extract_fluxpro_db()

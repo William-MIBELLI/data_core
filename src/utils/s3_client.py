@@ -33,15 +33,19 @@ def get_client() -> S3Client:
 
 def ensure_bucket_exist(bucket_name: str, client: S3Client):
     """Vérifie si le bucket existe, sinon le crée"""
+    logger.debug(f"Checking if bucket {bucket_name} exist")
     response = client.list_buckets()
     for bucket in response["Buckets"]:
         if bucket.get("Name") == bucket_name:
+            logger.debug("Bucket found")
             return
+    logger.info("Bucket not found")
     create_bucket(bucket_name=bucket_name, client=client)
 
 
 def create_bucket(bucket_name: str, client: S3Client):
     """Crée le bucket et lui ajoute une règle de retention"""
+    logger.info(f"Creating bucket {bucket_name}")
     try:
         client.create_bucket(Bucket=bucket_name)
         set_bucket_retention(bucket_name=bucket_name, client=client)
@@ -52,6 +56,7 @@ def create_bucket(bucket_name: str, client: S3Client):
 
 def set_bucket_retention(bucket_name: str, client: S3Client, days: int = 30) -> None:
     """Ajoute une règle de rétention au bucket"""
+    logger.info(f"Creating retention rule for {bucket_name}")
     client.put_bucket_lifecycle_configuration(
         Bucket=bucket_name,
         LifecycleConfiguration={
@@ -69,6 +74,7 @@ def set_bucket_retention(bucket_name: str, client: S3Client, days: int = 30) -> 
 
 def upload_file(client: S3Client, path: Path, bucket_name: str, storage_name: str):
     """Charge le fichier dans le bucket"""
+    logger.info(f"Uploading {path} -> {storage_name}")
     with open(path, "rb") as f:
         client.upload_fileobj(f, bucket_name, storage_name)
 
@@ -81,6 +87,7 @@ def upload_bytes(
     content_type: str = "application/octet-stream",
 ) -> None:
     """Charge les données binaires dans le bucket"""
+    logger.info(f"Uploading {storage_key} -> {bucket_name}")
     client.put_object(
         Bucket=bucket_name, Key=storage_key, Body=data, ContentType=content_type
     )

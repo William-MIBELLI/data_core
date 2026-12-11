@@ -19,7 +19,7 @@ def extract_historique(
 ) -> int:
     """Récupère le fichier CSV d'historique des expéditions et l'ajoute dans le bucket bronze"""
     
-    logger.info("Starting historique extraction")
+    logger.info("Starting historical extraction")
     
     if not source_dir.exists():
         raise FileNotFoundError(f"Source dir not found : {source_dir}")

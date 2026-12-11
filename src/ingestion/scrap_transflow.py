@@ -21,7 +21,6 @@ logger = logging.getLogger(__name__)
 
 
 def build_s3_key(run_date: str):
-    logger.info("Creating s3 key")
     return f"transflow/scraping/ingestion_date={run_date}/livraisons.json"
 
 
@@ -34,6 +33,7 @@ def build_headers():
 
 def scrap_details(livraison_id: str, session: Session):
     """Navigue jusqu'à la page de détails de la livraison et return un objet serializable"""
+    logger.debug(f"Starting scrap for {livraison_id}")
     endpoint = f"{TRANSFLOW_PORTAL_ENDPOINT.rstrip('/')}/{livraison_id}"
     headers = build_headers()
     try:
@@ -59,7 +59,7 @@ def scrap_transflow(
     ingestion_date: str | None = None,
     bucket_name: str = BRONZE_BUCKET,
 ):
-    logger.info("-------  Starting scrap  --------")
+    logger.info("Starting Transflow Portal scrap")
 
     s3_client = get_client()
     ensure_bucket_exist(bucket_name=bucket_name, client=s3_client)
