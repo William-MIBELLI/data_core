@@ -23,9 +23,8 @@ jobs:
       - name: Lint with ruff
         run: uv run ruff check src dags api tests
 
-      # Décommente cette étape dès que tu ajoutes ton premier test dans tests/
-      # - name: Run tests
-      #   run: uv run pytest
+      - name: Run tests
+        run: uv run pytest
 
   validate-docker:
     runs-on: ubuntu-latest
