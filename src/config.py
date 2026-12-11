@@ -26,3 +26,4 @@ TRANSFLOW_BASE_URL = os.environ.get(
 ).rstrip("/")
 TRANSFLOW_API_ENDPOINT = f"{TRANSFLOW_BASE_URL}/api"
 TRANSFLOW_API_KEY = os.environ.get("TRANSFLOW_API_KEY", "")
+TRANSFLOW_PORTAL_ENDPOINT = f"{TRANSFLOW_BASE_URL}/portail-transporteur/colis"
