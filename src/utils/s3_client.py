@@ -31,7 +31,9 @@ def get_client() -> S3Client:
     return s3
 
 
-def ensure_bucket_exist(bucket_name: str, client: S3Client):
+def ensure_bucket_exist(
+    bucket_name: str, client: S3Client, retention_day: int | None = 30
+):
     """Vérifie si le bucket existe, sinon le crée"""
     logger.debug(f"Checking if bucket {bucket_name} exist")
     response = client.list_buckets()
@@ -40,15 +42,16 @@ def ensure_bucket_exist(bucket_name: str, client: S3Client):
             logger.debug("Bucket found")
             return
     logger.info("Bucket not found")
-    create_bucket(bucket_name=bucket_name, client=client)
+    create_bucket(bucket_name=bucket_name, client=client, retention_day=retention_day)
 
 
-def create_bucket(bucket_name: str, client: S3Client):
+def create_bucket(bucket_name: str, client: S3Client, retention_day: int | None = 30):
     """Crée le bucket et lui ajoute une règle de retention"""
     logger.info(f"Creating bucket {bucket_name}")
     try:
         client.create_bucket(Bucket=bucket_name)
-        set_bucket_retention(bucket_name=bucket_name, client=client)
+        if retention_day is not None:
+            set_bucket_retention(bucket_name=bucket_name, client=client, days=retention_day)
     except ClientError as e:
         logger.error(e)
         raise
