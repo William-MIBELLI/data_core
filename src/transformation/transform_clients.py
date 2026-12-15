@@ -3,17 +3,23 @@ import logging
 from duckdb import DuckDBPyConnection
 
 from src.config import BRONZE_BUCKET, SILVER_BUCKET
-from src.utils.duckdb_client import get_duckdb_client
+from src.utils.duckdb_client import (
+    get_duckdb_client,
+    log_difference,
+    log_end,
+    log_start,
+)
 from src.utils.logger import setup_logging
 from src.utils.s3_client import ensure_bucket_exist, get_client
 
 logger = logging.getLogger(__name__)
 
+
 def merge_clients(silver_bucket: str, con: DuckDBPyConnection):
     logger.info("Merging clients")
-    
+
     target_path = f"s3://{silver_bucket}/clients_commandes/commandes_clients.parquet"
-    
+
     con.execute("""
                 CREATE OR REPLACE TEMP TABLE silver_merged_clients AS
                 WITH merged AS (
@@ -25,14 +31,14 @@ def merge_clients(silver_bucket: str, con: DuckDBPyConnection):
                 )
                 SELECT * FROM merged
                 """)
-    
+
     row = con.execute("SELECT COUNT(*) FROM silver_merged_clients").fetchone()
     count = row[0] if row else 0
-    
+
     con.execute(f"COPY silver_merged_clients TO '{target_path}' (FORMAT PARQUET)")
-    
+
     return count
-    
+
 
 def transform_norddrive(
     run_date: str,
@@ -42,7 +48,7 @@ def transform_norddrive(
 ) -> int:
     source_path = f"s3://{bronze_bucket}/clients/norddrive/ingestion_date={run_date}/norddrive_commandes.csv"
 
-    logger.info('NordDrive transformation')
+    logger.info("NordDrive transformation")
     con.execute(f"""
                 CREATE OR REPLACE TEMP TABLE raw_norddrive AS
                 SELECT * FROM
@@ -74,12 +80,7 @@ def transform_norddrive(
     clean_row = con.execute("SELECT COUNT(*) FROM silver_norddrive").fetchone()
     clean_count = clean_row[0] if clean_row else 0
 
-    logger.info(
-        "NordDrive cleaned: %d raw rows -> %d clean rows (%d dropped)",
-        raw_count,
-        clean_count,
-        raw_count - clean_count,
-    )
+    log_difference(ressource="Norddrive", raw_count=raw_count, clean_count=clean_count)
     return clean_count
 
 
@@ -90,8 +91,8 @@ def transform_freshmarket(
     con: DuckDBPyConnection,
 ) -> int:
     source_path = f"s3://{bronze_bucket}/clients/freshmarket/ingestion_date={run_date}/freshmarket_commandes.csv"
-    logger.info('FreshMarket transformation')
-    
+    logger.info("FreshMarket transformation")
+
     con.execute(f"""
                 CREATE OR REPLACE TEMP TABLE  raw_freshmarket AS
                 SELECT * FROM
@@ -127,11 +128,8 @@ def transform_freshmarket(
     clean_row = con.execute("SELECT COUNT(*) FROM silver_freshmarket").fetchone()
     clean_count = clean_row[0] if clean_row else 0
 
-    logger.info(
-        "FreshMarket cleaned: %d raw rows -> %d clean rows (%d dropped)",
-        raw_count,
-        clean_count,
-        raw_count - clean_count,
+    log_difference(
+        ressource="FreshMarket", raw_count=raw_count, clean_count=clean_count
     )
 
     return clean_count
@@ -175,12 +173,7 @@ def transform_mediotex(
     clean_row = con.execute("SELECT COUNT(*) FROM silver_mediotex").fetchone()
     clean_count = clean_row[0] if clean_row else 0
 
-    logger.info(
-        "Mediotex cleaned: %d raw rows -> %d clean rows (%d dropped)",
-        raw_count,
-        clean_count,
-        raw_count - clean_count,
-    )
+    log_difference(ressource="Mediotex", raw_count=raw_count, clean_count=clean_count)
 
     return int(clean_count)
 
@@ -191,15 +184,16 @@ def transform_clients(
     bronze_bucket: str = BRONZE_BUCKET,
 ):
     """Transforme les 3 fichiers clients et les insère dans Silver"""
-    logger.info("Starting transform clients")
+    log_start(ressource="Commandes Clients")
 
     s3_client = get_client()
     ensure_bucket_exist(client=s3_client, bucket_name=silver_bucket, retention_day=None)
 
     run_date = "*" if not ingestion_date else ingestion_date
-    filter_date = "" if ingestion_date else "QUALIFY ingestion_date = MAX(ingestion_date) OVER()"
+    filter_date = (
+        "" if ingestion_date else "QUALIFY ingestion_date = MAX(ingestion_date) OVER()"
+    )
 
-    
     with get_duckdb_client() as con:
         transform_mediotex(
             run_date=run_date,
@@ -219,12 +213,13 @@ def transform_clients(
             filter_date=filter_date,
             con=con,
         )
-        
+
         merged_count = merge_clients(silver_bucket=silver_bucket, con=con)
-        
-        logger.info(f"Clients commands transformation & merge successfully done, {merged_count}")
+
+        log_end("Commandes Clients", count=merged_count)
 
         return merged_count
+
 
 if __name__ == "__main__":
     setup_logging()

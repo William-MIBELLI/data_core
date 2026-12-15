@@ -1,7 +1,12 @@
 import logging
 
 from src.config import BRONZE_BUCKET, SILVER_BUCKET
-from src.utils.duckdb_client import get_duckdb_client
+from src.utils.duckdb_client import (
+    get_duckdb_client,
+    log_difference,
+    log_end,
+    log_start,
+)
 from src.utils.logger import setup_logging
 from src.utils.s3_client import ensure_bucket_exist, get_client
 
@@ -14,18 +19,14 @@ def transform_historique(
     silver_bucket: str = SILVER_BUCKET,
 ):
     """Nettoie l'historique OMEGA dans bronze et l'insère en Parquet dans Silver partionné par année"""
-    
-    logger.info("Starting historique transformation (Bronze -> Silver)")
+
+    log_start("Historique")
     s3_client = get_client()
-    ensure_bucket_exist(
-        bucket_name=silver_bucket, retention_day=None, client=s3_client
-    )
+    ensure_bucket_exist(bucket_name=silver_bucket, retention_day=None, client=s3_client)
 
     source_date = "*" if not ingestion_date else ingestion_date
     date_filter = (
-        ""
-        if ingestion_date
-        else "QUALIFY ingestion_date = MAX(ingestion_date) OVER ()"
+        "" if ingestion_date else "QUALIFY ingestion_date = MAX(ingestion_date) OVER ()"
     )
 
     source_path = (
@@ -68,12 +69,9 @@ def transform_historique(
 
         clean_row = con.execute("SELECT COUNT(*) FROM silver_historique").fetchone()
         clean_count = clean_row[0] if clean_row else 0
-        
-        logger.info(
-            "Historique cleaned: %d raw rows -> %d clean rows (%d dropped)",
-            raw_count,
-            clean_count,
-            raw_count - clean_count,
+
+        log_difference(
+            ressource="Historique", raw_count=raw_count, clean_count=clean_count
         )
 
         con.execute(f"""
@@ -82,7 +80,7 @@ def transform_historique(
                     (FORMAT PARQUET, PARTITION_BY (annee), OVERWRITE_OR_IGNORE)
                     """)
 
-        logger.info("Historique written to %s (Parquet partitioned by annee)", target_path)
+        log_end(ressource="Historique", count=clean_count)
         return clean_count
 
 

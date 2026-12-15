@@ -1,7 +1,12 @@
 import logging
 
 from src.config import BRONZE_BUCKET, SILVER_BUCKET
-from src.utils.duckdb_client import get_duckdb_client
+from src.utils.duckdb_client import (
+    get_duckdb_client,
+    log_difference,
+    log_end,
+    log_start,
+)
 from src.utils.logger import setup_logging
 from src.utils.s3_client import ensure_bucket_exist, get_client
 
@@ -24,7 +29,7 @@ def transform_fluxpro(
     bronze_bucket: str = BRONZE_BUCKET,
 ):
     """Récupère les données bronzes de FluxPro et les insère en Parquet dans silver"""
-    logger.info("Starting transform FluxPro")
+    log_start(ressource="FluxPro")
 
     s3_client = get_client()
     ensure_bucket_exist(bucket_name=silver_bucket, client=s3_client, retention_day=None)
@@ -34,6 +39,7 @@ def transform_fluxpro(
         "" if ingestion_date else "QUALIFY ingestion_date = MAX(ingestion_date) OVER ()"
     )
 
+    total_count = 0
     with get_duckdb_client() as con:
         for table in FLUXPRO_TABLES:
             source_path = f"s3://{bronze_bucket}/fluxpro/{table}/ingestion_date={run_date}/{table}.csv"
@@ -64,21 +70,14 @@ def transform_fluxpro(
             ).fetchone()
             clean_count = clean_row[0] if clean_row else 0
 
-            logger.info(
-                "%s cleaned: %d raw rows -> %d clean rows (%d dropped)",
-                table,
-                raw_count,
-                clean_count,
-                raw_count - clean_count,
+            log_difference(
+                ressource=table, raw_count=raw_count, clean_count=clean_count
             )
 
-            con.execute(
-                f"COPY {silver_table_name} TO '{target_path}' (FORMAT PARQUET)"
-            )
+            con.execute(f"COPY {silver_table_name} TO '{target_path}' (FORMAT PARQUET)")
+            total_count += clean_count
 
-    logger.info(
-        f"Transform FluxPro successfully done, {len(FLUXPRO_TABLES)} tables transformed"
-    )
+    log_end(ressource="Fluxpro", count=total_count)
 
     return len(FLUXPRO_TABLES)
 

@@ -3,7 +3,12 @@ import logging
 from duckdb import DuckDBPyConnection
 
 from src.config import BRONZE_BUCKET, SILVER_BUCKET
-from src.utils.duckdb_client import get_duckdb_client
+from src.utils.duckdb_client import (
+    get_duckdb_client,
+    log_difference,
+    log_end,
+    log_start,
+)
 from src.utils.logger import setup_logging
 from src.utils.s3_client import ensure_bucket_exist, get_client
 
@@ -17,7 +22,7 @@ def transform_transporteurs(
     bronze_bucket: str,
     silver_bucket: str,
 ):
-    logger.info("Transforming Transporteurs")
+    logger.info("Tranforming transporteurs")
     source_path = f"s3://{bronze_bucket}/transflow/transporteurs/ingestion_date={run_date}/transporteurs.json"
 
     con.execute(f"""
@@ -43,11 +48,8 @@ def transform_transporteurs(
     clean_row = con.execute("SELECT COUNT(*) FROM silver_transporteurs").fetchone()
     clean_count = clean_row[0] if clean_row else 0
 
-    logger.info(
-        "transporteurs cleaned: %d raw rows -> %d clean rows (%d dropped)",
-        raw_count,
-        clean_count,
-        raw_count - clean_count,
+    log_difference(
+        ressource="Transporteurs", raw_count=raw_count, clean_count=clean_count
     )
 
     target_path = f"s3://{silver_bucket}/transflow/transporteurs.parquet"
@@ -93,12 +95,8 @@ def transform_tournees(
     clean_row = con.execute("SELECT COUNT(*) FROM silver_tournees").fetchone()
     clean_count = clean_row[0] if clean_row else 0
 
-    logger.info(
-        "Tournees cleaned: %d raw rows -> %d clean rows (%d dropped)",
-        raw_count,
-        clean_count,
-        raw_count - clean_count,
-    )
+    log_difference(ressource="Tournees", raw_count=raw_count, clean_count=clean_count)
+
     target_path = f"s3://{silver_bucket}/transflow/tournees.parquet"
     con.execute(f"COPY silver_tournees TO '{target_path}' (FORMAT PARQUET)")
 
@@ -112,6 +110,7 @@ def transform_livraisons(
     bronze_bucket: str,
     silver_bucket: str,
 ):
+    logger.info("Transforming livraisons")
     source_api_path = f"s3://{bronze_bucket}/transflow/livraisons/ingestion_date={run_date}/livraisons.json"
     source_scraped_path = f"s3://{bronze_bucket}/transflow/scraping/ingestion_date={run_date}/livraisons.json"
 
@@ -168,11 +167,8 @@ def transform_livraisons(
     clean_api_row = con.execute("SELECT COUNT(*) FROM silver_api_livraisons").fetchone()
     clean_api_count = clean_api_row[0] if clean_api_row else 0
 
-    logger.info(
-        "livraisons API cleaned: %d raw rows -> %d clean rows (%d dropped)",
-        raw_api_count,
-        clean_api_count,
-        raw_api_count - clean_api_count,
+    log_difference(
+        ressource="Livraisons API", raw_count=raw_api_count, clean_count=clean_api_count
     )
 
     clean_scrap_row = con.execute(
@@ -180,11 +176,10 @@ def transform_livraisons(
     ).fetchone()
     clean_scrap_count = clean_scrap_row[0] if clean_scrap_row else 0
 
-    logger.info(
-        "livraisons Scraping cleaned: %d raw rows -> %d clean rows (%d dropped)",
-        raw_scrap_count,
-        clean_scrap_count,
-        raw_scrap_count - clean_scrap_count,
+    log_difference(
+        ressource="Livraisons SCRAPING",
+        raw_count=raw_scrap_count,
+        clean_count=clean_scrap_count,
     )
 
     con.execute("""
@@ -224,7 +219,7 @@ def transform_transflow(
     bronze_bucket: str = BRONZE_BUCKET,
 ):
     """Nettoie Transflow et l'insère en Parquet depuis Bronze vers Silver"""
-    logger.info("Starting Transform Transflow")
+    log_start(ressource="Transflow")
 
     s3_client = get_client()
     ensure_bucket_exist(bucket_name=silver_bucket, client=s3_client, retention_day=None)
@@ -257,7 +252,7 @@ def transform_transflow(
             run_date=run_date,
         )
 
-    logger.info(f"TransFlow transform successfully done, {total_clean_count}")
+    log_end(ressource="Transflow", count=total_clean_count)
 
     return total_clean_count
 
