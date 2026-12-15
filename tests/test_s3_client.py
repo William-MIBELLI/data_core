@@ -33,6 +33,16 @@ def test_ensure_bucket_exist_creates_bucket_and_retention_when_missing():
     client.put_bucket_lifecycle_configuration.assert_called_once()
 
 
+def test_ensure_bucket_exist_skips_retention_when_none():
+    client = MagicMock()
+    client.list_buckets.return_value = {"Buckets": []}
+
+    ensure_bucket_exist(bucket_name="silver", client=client, retention_day=None)
+
+    client.create_bucket.assert_called_once_with(Bucket="silver")
+    client.put_bucket_lifecycle_configuration.assert_not_called()
+
+
 def test_create_bucket_reraises_client_error():
     client = MagicMock()
     client.create_bucket.side_effect = ClientError(
