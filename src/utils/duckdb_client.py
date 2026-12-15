@@ -46,3 +46,10 @@ def log_end(ressource: str, count: int) -> None:
     logger.info("%s written to Silver, (%d)", ressource, count)
     logger.info(f"{ressource} transformation done.".center(50, "-"))
 
+
+def log_insert_done(path: str, table: str, count: int):
+    logger.info("Copy from %s -> %s : %s rows", path, table, count)
+
+
+def log_insert_start(table: str, path: str) -> None:
+    logger.info("Currently loading : %s -> %s", table, path)
