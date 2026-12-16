@@ -11,10 +11,12 @@ dependencies = [
     "beautifulsoup4>=4.15.0",
     "boto3>=1.44.17",
     "duckdb>=2.0.1",
-    "fastapi>=0.165.0",
+    "fastapi[standard]>=0.165.0",
     "psycopg[binary]>=3.3.9",
+    "pyjwt>=2.15.1",
     "python-dotenv>=1.2.4",
     "requests>=2.34.2",
+    "sqlmodel>=0.0.50",
 ]
 
 [dependency-groups]
