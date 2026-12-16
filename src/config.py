@@ -6,8 +6,8 @@ from dotenv import load_dotenv
 load_dotenv()
 
 BRONZE_BUCKET = os.environ.get("S3_BUCKET_BRONZE") or "bronze"
-SILVER_BUCKET = os.environ.get("S3_BUCKET_SILVER", "silver") 
-S3_ENDPOINT = os.environ.get("S3_ENDPOINT_URL","")
+SILVER_BUCKET = os.environ.get("S3_BUCKET_SILVER", "silver")
+S3_ENDPOINT = os.environ.get("S3_ENDPOINT_URL", "")
 S3_ACCESS_KEY = os.environ.get("S3_ACCESS_KEY")
 S3_SECRET_KEY = os.environ.get("S3_SECRET_KEY")
 
@@ -29,4 +29,13 @@ TRANSFLOW_API_ENDPOINT = f"{TRANSFLOW_BASE_URL}/api"
 TRANSFLOW_API_KEY = os.environ.get("TRANSFLOW_API_KEY", "")
 TRANSFLOW_PORTAL_ENDPOINT = f"{TRANSFLOW_BASE_URL}/portail-transporteur/colis"
 
-STAGING_DB = os.environ.get('STAGING_DB', 'staging_db')
+STAGING_DB = os.environ.get("STAGING_DB", "staging_db")
+
+
+JWT_SECRET_KEY = os.environ.get("JWT_SECRET_KEY", "change_me")
+JWT_ALGORITHM = os.environ.get("JWT_ALGORITHM", "HS256")
+JWT_EXPIRE_MINUTES = os.environ.get("JWT_EXPIRE_MINUTES", "30")
+
+API_PASSWORD_ADMIN = os.environ.get("API_PASSWORD_ADMIN", "admin_pass")
+API_PASSWORD_ANALYSTE = os.environ.get("API_PASSWORD_ANALYSTE", "analyste_pass")
+API_PASSWORD_BI = os.environ.get("API_PASSWORD_BI", "bi_pass")

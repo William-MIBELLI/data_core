@@ -1,11 +1,10 @@
 x-airflow-common: &airflow-common
   image: apache/airflow:2.10.3
-  environment:
-    &airflow-common-env
+  environment: &airflow-common-env
     AIRFLOW__CORE__EXECUTOR: LocalExecutor
     AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres/airflow_db
-    AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: 'true'
-    AIRFLOW__CORE__LOAD_EXAMPLES: 'false'
+    AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "true"
+    AIRFLOW__CORE__LOAD_EXAMPLES: "false"
     AIRFLOW__WEBSERVER__SECRET_KEY: ${AIRFLOW_SECRET_KEY}
     PYTHONPATH: /opt/airflow/src
     # Décommente la ligne ci-dessous pour installer tes librairies Python au démarrage
@@ -49,12 +48,12 @@ services:
     networks:
       - datacore_net
 
-# --- DATA LAKE (SEAWEEDFS - COMPATIBLE S3) ---
+  # --- DATA LAKE (SEAWEEDFS - COMPATIBLE S3) ---
   seaweedfs:
     image: chrislusf/seaweedfs:latest
     container_name: datacore_seaweedfs
     restart: unless-stopped
-    command: 'server -dir=/data -s3 -s3.port=8333 -s3.config=/etc/seaweedfs/s3.json'
+    command: "server -dir=/data -s3 -s3.port=8333 -s3.config=/etc/seaweedfs/s3.json"
     ports:
       - "8333:8333" # API S3 (pour Python / PySpark / Airflow)
       - "8888:8888" # Interface Web Filer (pour parcourir tes buckets et fichiers)
@@ -128,20 +127,28 @@ services:
     networks:
       - datacore_net
 
-  # --- TON API FASTAPI (Bloc 2 - à décommenter quand prête) ---
-  # omega-api:
-  #   build: ./api
-  #   container_name: datacore_api
-  #   restart: unless-stopped
-  #   ports:
-  #     - "8000:8000"
-  #   environment:
-  #     DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/staging_db
-  #   depends_on:
-  #     postgres:
-  #       condition: service_healthy
-  #   networks:
-  #     - datacore_net
+  # --- OMEGA API ---
+  omega-api:
+    build:
+      context: .
+      dockerfile: src/api/Dockerfile
+    container_name: datacore_api
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${STAGING_DB}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY}
+      JWT_ALGORITHM: ${JWT_ALGORITHM}
+      JWT_EXPIRE_MINUTES: ${JWT_EXPIRE_MINUTES}
+      API_PASSWORD_ADMIN: ${API_PASSWORD_ADMIN}
+      API_PASSWORD_ANALYSTE: ${API_PASSWORD_ANALYSTE}
+      API_PASSWORD_BI: ${API_PASSWORD_BI}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - datacore_net
 
 volumes:
   postgres_data:
