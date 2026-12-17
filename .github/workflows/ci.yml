@@ -21,7 +21,7 @@ jobs:
         run: uv sync --frozen --dev
 
       - name: Lint with ruff
-        run: uv run ruff check src dags api tests
+        run: uv run ruff check src dags api tests scripts
 
       - name: Prepare test env
         run: cp .env.example .env
