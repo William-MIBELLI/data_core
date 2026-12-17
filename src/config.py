@@ -39,3 +39,6 @@ JWT_EXPIRE_MINUTES = os.environ.get("JWT_EXPIRE_MINUTES", "30")
 API_PASSWORD_ADMIN = os.environ.get("API_PASSWORD_ADMIN", "admin_pass")
 API_PASSWORD_ANALYSTE = os.environ.get("API_PASSWORD_ANALYSTE", "analyste_pass")
 API_PASSWORD_BI = os.environ.get("API_PASSWORD_BI", "bi_pass")
+
+
+DWH_DB = os.environ.get("DWH_DB", "omega_bi")

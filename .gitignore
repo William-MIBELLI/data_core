@@ -12,3 +12,7 @@ seaweedfs/s3.json
 !/logs/.gitkeep
 
 /notebooks
+
+/backups/*
+
+!backups/.gitkeep
