@@ -1,0 +1,13 @@
+FROM apache/airflow:2.10.3
+
+RUN pip install --no-cache-dir \
+    boto3 \
+    duckdb \
+    "psycopg[binary]" \
+    beautifulsoup4 \
+    requests \
+    python-dotenv
+
+# Pré-installe les extensions DuckDB dans l'image pour éviter les téléchargements
+# concurrents quand plusieurs tâches Airflow tournent en parallèle
+RUN python -c "import duckdb; con = duckdb.connect(); con.execute('INSTALL httpfs; INSTALL postgres;')"
