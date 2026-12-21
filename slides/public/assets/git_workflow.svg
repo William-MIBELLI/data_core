@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 320" width="1160" height="320" font-family="Inter, Segoe UI, system-ui, sans-serif">
+  <defs>
+    <marker id="arrG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fb7185"/>
+    </marker>
+  </defs>
+
+  <rect width="1160" height="320" rx="18" fill="#0f172a"/>
+
+  <!-- Branche main (haut) -->
+  <line x1="95" y1="62" x2="1120" y2="62" stroke="#34d399" stroke-width="5" stroke-linecap="round"/>
+  <rect x="20" y="45" width="68" height="34" rx="8" fill="#065f46" stroke="#34d399" stroke-width="2"/>
+  <text x="54" y="67" fill="#6ee7b7" font-size="13" font-weight="800" text-anchor="middle">main</text>
+  <text x="540" y="34" fill="#6ee7b7" font-size="12" font-weight="600" text-anchor="middle">Branche protégée · toujours stable et déployable</text>
+
+  <!-- Point de départ sur main -->
+  <circle cx="135" cy="62" r="8" fill="#34d399" stroke="#0f172a" stroke-width="2"/>
+
+  <!-- Descente vers branche feat/* -->
+  <path d="M 135 70 C 135 160, 155 170, 195 170" fill="none" stroke="#38bdf8" stroke-width="3" marker-end="url(#arrB)"/>
+  <text x="115" y="135" fill="#7dd3fc" font-size="11" font-weight="700" text-anchor="middle">checkout -b</text>
+
+  <!-- Étape 1 : Branche feat/* + Commits -->
+  <rect x="200" y="128" width="215" height="84" rx="12" fill="#172542" stroke="#38bdf8" stroke-width="2.5"/>
+  <text x="307" y="156" fill="#7dd3fc" font-size="14" font-weight="800" text-anchor="middle">Branche feat/*</text>
+  <text x="307" y="178" fill="#f1f5f9" font-size="12" text-anchor="middle">Commits atomiques</text>
+  <text x="307" y="198" fill="#94a3b8" font-size="11" text-anchor="middle">feat: · fix: · docs:</text>
+
+  <!-- Flèche 1 -> 2 -->
+  <line x1="415" y1="170" x2="465" y2="170" stroke="#38bdf8" stroke-width="3" marker-end="url(#arrB)"/>
+
+  <!-- Étape 2 : Pull Request -->
+  <rect x="470" y="128" width="170" height="84" rx="12" fill="#172542" stroke="#a78bfa" stroke-width="2.5"/>
+  <text x="555" y="158" fill="#ddd6fe" font-size="14" font-weight="800" text-anchor="middle">Pull Request</text>
+  <text x="555" y="180" fill="#cbd5e1" font-size="12" text-anchor="middle">Revue de code</text>
+  <text x="555" y="199" fill="#94a3b8" font-size="11" text-anchor="middle">vers main</text>
+
+  <!-- Flèche 2 -> 3 -->
+  <line x1="640" y1="170" x2="690" y2="170" stroke="#38bdf8" stroke-width="3" marker-end="url(#arrB)"/>
+
+  <!-- Étape 3 : CI GitHub Actions -->
+  <rect x="695" y="120" width="215" height="100" rx="12" fill="#172542" stroke="#fbbf24" stroke-width="2.5"/>
+  <text x="802" y="148" fill="#fde68a" font-size="14" font-weight="800" text-anchor="middle">CI GitHub Actions</text>
+  <text x="802" y="170" fill="#f1f5f9" font-size="12" text-anchor="middle">1. Ruff (lint)</text>
+  <text x="802" y="189" fill="#f1f5f9" font-size="12" text-anchor="middle">2. Pytest (76 tests)</text>
+  <text x="802" y="208" fill="#f1f5f9" font-size="12" text-anchor="middle">3. Docker Compose check</text>
+
+  <!-- Branche SUCCES -> Merge dans main -->
+  <path d="M 910 155 C 975 155, 995 100, 1020 72" fill="none" stroke="#34d399" stroke-width="3.5" marker-end="url(#arrG)"/>
+  <rect x="975" y="110" width="160" height="44" rx="10" fill="rgba(52,211,153,0.16)" stroke="#34d399" stroke-width="2"/>
+  <text x="1055" y="137" fill="#6ee7b7" font-size="13.5" font-weight="800" text-anchor="middle">CI ✓ → Merge</text>
+  <circle cx="1028" cy="62" r="9" fill="#34d399" stroke="#0f172a" stroke-width="2"/>
+
+  <!-- Branche ECHEC -> Retour sur feat/* -->
+  <path d="M 802 220 L 802 282 L 307 282 L 307 218" fill="none" stroke="#fb7185" stroke-width="3" stroke-dasharray="7,4" marker-end="url(#arrR)"/>
+  <rect x="435" y="264" width="245" height="34" rx="10" fill="#2a121b" stroke="#fb7185" stroke-width="2"/>
+  <text x="557" y="286" fill="#fda4af" font-size="12.5" font-weight="800" text-anchor="middle">CI ✗ → Correction + Push (relance PR)</text>
+</svg>

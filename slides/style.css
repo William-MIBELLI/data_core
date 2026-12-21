@@ -1,0 +1,186 @@
+/* Charte graphique DATA CORE — Omega Logistics (contraste élevé RGAA) */
+:root {
+  --bg-dark: #0b1120;
+  --bg-card: #111c33;
+  --bg-card-alt: #162440;
+  --border-subtle: rgba(148, 163, 184, 0.22);
+  --cyan: #38bdf8;
+  --emerald: #34d399;
+  --amber: #fbbf24;
+  --bronze: #f59e0b;
+  --silver: #cbd5e1;
+  --coral: #fb7185;
+  --violet: #a78bfa;
+  --text-main: #f1f5f9;
+  --text-muted: #94a3b8;
+}
+
+.slidev-layout {
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+.slidev-layout h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #f8fafc;
+  margin-bottom: 0.7rem;
+  line-height: 1.15;
+}
+
+.slidev-layout h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--cyan);
+  margin-bottom: 0.45rem;
+}
+
+.slidev-layout h3 {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: #e2e8f0;
+}
+
+.slidev-layout p,
+.slidev-layout li {
+  line-height: 1.45;
+}
+
+/* Badges de section / compétence */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.badge-cyan { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.4); }
+.badge-emerald { background: rgba(52, 211, 153, 0.16); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.4); }
+.badge-amber { background: rgba(251, 191, 36, 0.16); color: #fde68a; border: 1px solid rgba(251, 191, 36, 0.4); }
+.badge-coral { background: rgba(251, 113, 133, 0.16); color: #fda4af; border: 1px solid rgba(251, 113, 133, 0.4); }
+.badge-violet { background: rgba(167, 139, 250, 0.16); color: #ddd6fe; border: 1px solid rgba(167, 139, 250, 0.4); }
+
+/* Cartes visuelles */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 0.85rem 1rem;
+}
+.card-cyan { border-top: 3px solid var(--cyan); }
+.card-emerald { border-top: 3px solid var(--emerald); }
+.card-amber { border-top: 3px solid var(--amber); }
+.card-coral { border-top: 3px solid var(--coral); }
+.card-violet { border-top: 3px solid var(--violet); }
+
+/* Boîtes d'architecture / pipeline */
+.pipe-box {
+  background: var(--bg-card-alt);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 0.65rem 0.75rem;
+  text-align: center;
+  font-size: 0.78rem;
+}
+.pipe-arrow {
+  color: var(--cyan);
+  font-size: 1.3rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* KPI big numbers */
+.kpi-val {
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+.kpi-lbl {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+}
+
+/* Tables propres et compactes */
+.slidev-layout table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.76rem;
+}
+.slidev-layout th {
+  background: #172542;
+  color: #bae6fd;
+  font-weight: 700;
+  text-align: left;
+  padding: 0.45rem 0.6rem;
+  border-bottom: 2px solid rgba(56, 189, 248, 0.35);
+}
+.slidev-layout td {
+  padding: 0.4rem 0.6rem;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+  vertical-align: top;
+}
+.slidev-layout tr:nth-child(even) td {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+/* Blocs de code compacts */
+.slidev-layout pre {
+  border-radius: 10px !important;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  font-size: 0.74rem !important;
+  line-height: 1.38 !important;
+}
+
+/* Encart screenshot prêt à remplacer */
+.screenshot-slot {
+  border: 2px dashed rgba(56, 189, 248, 0.45);
+  background: rgba(15, 23, 42, 0.65);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1.2rem;
+  color: var(--text-muted);
+}
+
+/* Intercalaires de section */
+.section-slide {
+  background: radial-gradient(circle at 80% 20%, rgba(56, 189, 248, 0.18), transparent 45%),
+              radial-gradient(circle at 15% 85%, rgba(167, 139, 250, 0.14), transparent 45%),
+              #0b1120 !important;
+}
+
+/* Gantt bars */
+.gantt-grid {
+  display: grid;
+  grid-template-columns: 220px repeat(12, 1fr);
+  gap: 3px;
+  align-items: center;
+  font-size: 0.72rem;
+}
+.gantt-bar {
+  height: 22px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  font-weight: 700;
+  font-size: 0.68rem;
+  color: #0b1120;
+  white-space: nowrap;
+}
+/* Fix bug Slidev v51 : masquer complètement la boîte Goto quand elle est fermée */
+#slidev-goto-dialog.-top-20 {
+  display: none !important;
+}

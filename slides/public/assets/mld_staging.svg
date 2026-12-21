@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 600" width="1280" height="600" font-family="Inter, Segoe UI, system-ui, sans-serif">
+  <defs>
+    <marker id="fkArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <marker id="fkCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+  </defs>
+
+  <rect width="1280" height="600" rx="14" fill="#0f172a"/>
+
+  <!-- Légende sobre -->
+  <text x="25" y="24" fill="#e2e8f0" font-size="12.5" font-weight="800">MLD PostgreSQL · staging_db (12 tables · schéma public)</text>
+  <text x="1255" y="24" fill="#94a3b8" font-size="11.5" text-anchor="end">PK = Clé primaire · FK = Clé étrangère (flèche → table parente) · UK = Unique</text>
+
+  <!-- ================= FLECHES FK PROPRES ================= -->
+  <!-- produits -> clients -->
+  <line x1="515" y1="88" x2="225" y2="88" stroke="#64748b" stroke-width="1.5" marker-end="url(#fkArr)"/>
+  <!-- tournees -> transporteurs -->
+  <line x1="1030" y1="95" x2="985" y2="95" stroke="#64748b" stroke-width="1.5" marker-end="url(#fkArr)"/>
+  <!-- commandes -> clients & entrepots -->
+  <line x1="115" y1="215" x2="115" y2="155" stroke="#64748b" stroke-width="1.5" marker-end="url(#fkArr)"/>
+  <path d="M 205 215 L 205 182 L 365 182 L 365 155" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#fkArr)"/>
+  <!-- lignes_commande -> commandes & produits -->
+  <line x1="305" y1="275" x2="255" y2="275" stroke="#64748b" stroke-width="1.5" marker-end="url(#fkArr)"/>
+  <path d="M 425 215 L 425 190 L 620 190 L 620 168" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#fkArr)"/>
+  <!-- expeditions -> commandes -->
+  <path d="M 710 358 L 710 374 L 140 374 L 140 345" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#fkArr)"/>
+  <!-- expeditions <-> livraisons (1-1) -->
+  <line x1="855" y1="286" x2="940" y2="286" stroke="#38bdf8" stroke-width="2.5"/>
+  <text x="897" y="276" fill="#7dd3fc" font-size="11.5" font-weight="800" text-anchor="middle">1 : 1</text>
+  <!-- livraisons -> tournees -->
+  <line x1="1140" y1="215" x2="1140" y2="168" stroke="#64748b" stroke-width="1.5" marker-end="url(#fkArr)"/>
+  <!-- stocks -> entrepots & produits -->
+  <path d="M 285 418 L 285 390 L 395 390 L 395 155" fill="none" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#fkArr)"/>
+  <path d="M 325 418 L 325 396 L 640 396 L 640 168" fill="none" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#fkArr)"/>
+  <!-- historique -> clients & entrepots -->
+  <path d="M 445 418 L 445 572 L 55 572 L 55 155" fill="none" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#fkArr)"/>
+  <path d="M 485 418 L 485 562 L 375 562 L 375 155" fill="none" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#fkArr)"/>
+  <!-- commandes_clients -> clients, entrepots, produits -->
+  <path d="M 920 555 L 920 582 L 40 582 L 40 155" fill="none" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#fkArr)"/>
+  <path d="M 960 418 L 960 402 L 660 402 L 660 168" fill="none" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#fkArr)"/>
+
+  <!-- ================= RANGEE 1 : REFERENTIELS ================= -->
+  <rect x="25" y="44" width="195" height="106" rx="6" fill="#111827" stroke="#cbd5e1" stroke-width="1.8"/>
+  <rect x="25" y="44" width="195" height="24" rx="6" fill="#1e293b"/>
+  <text x="122" y="60" fill="#f8fafc" font-size="12.5" font-weight="800" text-anchor="middle">clients</text>
+  <text x="36" y="86" fill="#fde68a" font-size="11" font-weight="700">PK  id : INT</text>
+  <text x="36" y="104" fill="#cbd5e1" font-size="11">UK  code : VARCHAR(30)</text>
+  <text x="36" y="122" fill="#cbd5e1" font-size="11">    nom, secteur</text>
+
+  <rect x="265" y="44" width="205" height="106" rx="6" fill="#111827" stroke="#cbd5e1" stroke-width="1.8"/>
+  <rect x="265" y="44" width="205" height="24" rx="6" fill="#1e293b"/>
+  <text x="367" y="60" fill="#f8fafc" font-size="12.5" font-weight="800" text-anchor="middle">entrepots</text>
+  <text x="276" y="86" fill="#fde68a" font-size="11" font-weight="700">PK  id : INT</text>
+  <text x="276" y="104" fill="#cbd5e1" font-size="11">UK  code : VARCHAR(20)</text>
+  <text x="276" y="122" fill="#cbd5e1" font-size="11">    nom, ville, capacite</text>
+
+  <rect x="515" y="44" width="220" height="120" rx="6" fill="#111827" stroke="#cbd5e1" stroke-width="1.8"/>
+  <rect x="515" y="44" width="220" height="24" rx="6" fill="#1e293b"/>
+  <text x="625" y="60" fill="#f8fafc" font-size="12.5" font-weight="800" text-anchor="middle">produits</text>
+  <text x="526" y="86" fill="#fde68a" font-size="11" font-weight="700">PK  id : INT</text>
+  <text x="526" y="104" fill="#7dd3fc" font-size="11" font-weight="700">FK  client_id → clients(id)</text>
+  <text x="526" y="122" fill="#cbd5e1" font-size="11">UK  sku · libelle · categorie</text>
+  <text x="526" y="140" fill="#cbd5e1" font-size="11">    poids_kg · temp_dirigee</text>
+
+  <rect x="780" y="44" width="200" height="106" rx="6" fill="#111827" stroke="#cbd5e1" stroke-width="1.8"/>
+  <rect x="780" y="44" width="200" height="24" rx="6" fill="#1e293b"/>
+  <text x="880" y="60" fill="#f8fafc" font-size="12.5" font-weight="800" text-anchor="middle">transporteurs</text>
+  <text x="791" y="86" fill="#fde68a" font-size="11" font-weight="700">PK  id : INT</text>
+  <text x="791" y="104" fill="#cbd5e1" font-size="11">    nom : VARCHAR(100)</text>
+  <text x="791" y="122" fill="#cbd5e1" font-size="11">    contact_hash (SHA-256)</text>
+
+  <rect x="1030" y="44" width="225" height="120" rx="6" fill="#111827" stroke="#cbd5e1" stroke-width="1.8"/>
+  <rect x="1030" y="44" width="225" height="24" rx="6" fill="#1e293b"/>
+  <text x="1142" y="60" fill="#f8fafc" font-size="12.5" font-weight="800" text-anchor="middle">tournees</text>
+  <text x="1041" y="86" fill="#fde68a" font-size="11" font-weight="700">PK  id : INT</text>
+  <text x="1041" y="104" fill="#7dd3fc" font-size="11" font-weight="700">FK  transporteur_id</text>
+  <text x="1041" y="122" fill="#cbd5e1" font-size="11">    date_tournee · vehicule_id</text>
+  <text x="1041" y="140" fill="#cbd5e1" font-size="11">    chauffeur_hash (SHA-256)</text>
+
+  <!-- ================= RANGEE 2 : OPERATIONNEL ================= -->
+  <rect x="25" y="215" width="225" height="126" rx="6" fill="#111827" stroke="#cbd5e1" stroke-width="1.8"/>
+  <rect x="25" y="215" width="225" height="24" rx="6" fill="#1e293b"/>
+  <text x="137" y="231" fill="#f8fafc" font-size="12.5" font-weight="800" text-anchor="middle">commandes</text>
+  <text x="36" y="257" fill="#fde68a" font-size="11" font-weight="700">PK  id : INT</text>
+  <text x="36" y="275" fill="#7dd3fc" font-size="11" font-weight="700">FK  client_id → clients(id)</text>
+  <text x="36" y="293" fill="#7dd3fc" font-size="11" font-weight="700">FK  entrepot_id → entrepots</text>
+  <text x="36" y="311" fill="#cbd5e1" font-size="11">    date_commande · statut</text>
+
+  <rect x="305" y="215" width="235" height="126" rx="6" fill="#111827" stroke="#cbd5e1" stroke-width="1.8"/>
+  <rect x="305" y="215" width="235" height="24" rx="6" fill="#1e293b"/>
+  <text x="422" y="231" fill="#f8fafc" font-size="12.5" font-weight="800" text-anchor="middle">lignes_commande</text>
+  <text x="316" y="257" fill="#fde68a" font-size="11" font-weight="700">PK  id : INT</text>
+  <text x="316" y="275" fill="#7dd3fc" font-size="11" font-weight="700">FK  commande_id → commandes</text>
+  <text x="316" y="293" fill="#7dd3fc" font-size="11" font-weight="700">FK  produit_id → produits</text>
+  <text x="316" y="311" fill="#cbd5e1" font-size="11">    quantite : INT</text>
+
+  <rect x="585" y="215" width="270" height="140" rx="6" fill="#111827" stroke="#38bdf8" stroke-width="2"/>
+  <rect x="585" y="215" width="270" height="24" rx="6" fill="#1e293b"/>
+  <text x="720" y="231" fill="#f8fafc" font-size="12.5" font-weight="800" text-anchor="middle">expeditions</text>
+  <text x="596" y="257" fill="#fde68a" font-size="11" font-weight="700">PK  id : INT</text>
+  <text x="596" y="275" fill="#7dd3fc" font-size="11" font-weight="700">FK  commande_id → commandes</text>
+  <text x="596" y="293" fill="#7dd3fc" font-size="11" font-weight="700">UK  tracking_number (1-1 ↔)</text>
+  <text x="596" y="311" fill="#cbd5e1" font-size="11">    transporteur · statut</text>
+  <text x="596" y="329" fill="#cbd5e1" font-size="11">    date_exp · prevue · reelle</text>
+
+  <rect x="940" y="215" width="315" height="140" rx="6" fill="#111827" stroke="#38bdf8" stroke-width="2"/>
+  <rect x="940" y="215" width="315" height="24" rx="6" fill="#1e293b"/>
+  <text x="1097" y="231" fill="#f8fafc" font-size="12.5" font-weight="800" text-anchor="middle">livraisons</text>
+  <text x="951" y="257" fill="#fde68a" font-size="11" font-weight="700">PK  tracking_number : VARCHAR(100)</text>
+  <text x="951" y="275" fill="#7dd3fc" font-size="11" font-weight="700">FK  tournee_id → tournees(id)</text>
+  <text x="951" y="293" fill="#cbd5e1" font-size="11">    id (nullable) · ville_livraison</text>
+  <text x="951" y="311" fill="#cbd5e1" font-size="11">    heure_estimee · heure_reelle</text>
+  <text x="951" y="329" fill="#cbd5e1" font-size="11">    source CHECK ('api','scraping')</text>
+
+  <!-- ================= RANGEE 3 : STOCKS & CONSOLIDES ================= -->
+  <rect x="80" y="418" width="285" height="132" rx="6" fill="#111827" stroke="#cbd5e1" stroke-width="1.8"/>
+  <rect x="80" y="418" width="285" height="24" rx="6" fill="#1e293b"/>
+  <text x="222" y="434" fill="#f8fafc" font-size="12.5" font-weight="800" text-anchor="middle">stocks</text>
+  <text x="91" y="460" fill="#fde68a" font-size="11" font-weight="700">PK  id : INT</text>
+  <text x="91" y="478" fill="#7dd3fc" font-size="11" font-weight="700">FK  entrepot_id → entrepots(id)</text>
+  <text x="91" y="496" fill="#7dd3fc" font-size="11" font-weight="700">FK  produit_id → produits(id)</text>
+  <text x="91" y="514" fill="#cbd5e1" font-size="11">    quantite · date_maj</text>
+
+  <rect x="415" y="418" width="380" height="132" rx="6" fill="#111827" stroke="#cbd5e1" stroke-width="1.8"/>
+  <rect x="415" y="418" width="380" height="24" rx="6" fill="#1e293b"/>
+  <text x="605" y="434" fill="#f8fafc" font-size="12.5" font-weight="800" text-anchor="middle">historique (25 000 lignes)</text>
+  <text x="426" y="460" fill="#fde68a" font-size="11" font-weight="700">PK  id : INT</text>
+  <text x="426" y="478" fill="#7dd3fc" font-size="11" font-weight="700">FK  client_id → clients  |  FK  entrepot_id → entrepots</text>
+  <text x="426" y="496" fill="#cbd5e1" font-size="11">    categorie_produit · date_expedition · annee · statut</text>
+  <text x="426" y="514" fill="#cbd5e1" font-size="11">    poids_kg · delai_livraison_jour · cout_transport_eur</text>
+
+  <rect x="845" y="418" width="410" height="132" rx="6" fill="#111827" stroke="#cbd5e1" stroke-width="1.8"/>
+  <rect x="845" y="418" width="410" height="24" rx="6" fill="#1e293b"/>
+  <text x="1050" y="434" fill="#f8fafc" font-size="12.5" font-weight="800" text-anchor="middle">commandes_clients (4 122 lignes)</text>
+  <text x="856" y="460" fill="#fde68a" font-size="11" font-weight="700">PK  id : SERIAL</text>
+  <text x="856" y="478" fill="#7dd3fc" font-size="11" font-weight="700">FK  client_id · entrepot_id · produit_id</text>
+  <text x="856" y="496" fill="#cbd5e1" font-size="11">    ref_commande · date_commande · libelle</text>
+  <text x="856" y="514" fill="#cbd5e1" font-size="11">    quantite CHECK(&gt;0) · poids_kg · chaine_froid_requise</text>
+</svg>

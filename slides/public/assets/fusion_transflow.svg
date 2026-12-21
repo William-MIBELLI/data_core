@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 340" width="1180" height="340" font-family="Inter, Segoe UI, system-ui, sans-serif">
+  <defs>
+    <marker id="arrC" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrE" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+  </defs>
+
+  <rect width="1180" height="340" rx="18" fill="#0f172a"/>
+
+  <!-- Source 1 : API TransFlow -->
+  <rect x="24" y="34" width="275" height="118" rx="14" fill="#172542" stroke="#38bdf8" stroke-width="2.5"/>
+  <text x="161" y="64" fill="#7dd3fc" font-size="16" font-weight="800" text-anchor="middle">API TransFlow</text>
+  <text x="161" y="90" fill="#f8fafc" font-size="13.5" font-weight="700" text-anchor="middle">1 100 livraisons</text>
+  <text x="161" y="114" fill="#cbd5e1" font-size="12" text-anchor="middle">source = 'api' · id présent</text>
+  <text x="161" y="135" fill="#6ee7b7" font-size="12" font-weight="700" text-anchor="middle">Priorité 1 (source fiable)</text>
+
+  <!-- Source 2 : Scraping Portail -->
+  <rect x="24" y="188" width="275" height="118" rx="14" fill="#172542" stroke="#fbbf24" stroke-width="2.5"/>
+  <text x="161" y="218" fill="#fde68a" font-size="16" font-weight="800" text-anchor="middle">Scraping Portail HTML</text>
+  <text x="161" y="244" fill="#f8fafc" font-size="13.5" font-weight="700" text-anchor="middle">40 livraisons</text>
+  <text x="161" y="268" fill="#cbd5e1" font-size="12" text-anchor="middle">source = 'scraping' · NULLIF('-', ...)</text>
+  <text x="161" y="289" fill="#fde68a" font-size="12" font-weight="700" text-anchor="middle">Priorité 2 (id = NULL)</text>
+
+  <!-- Flèches vers UNION -->
+  <path d="M 299 93 C 335 93, 335 150, 368 150" fill="none" stroke="#38bdf8" stroke-width="3" marker-end="url(#arrC)"/>
+  <path d="M 299 247 C 335 247, 335 190, 368 190" fill="none" stroke="#38bdf8" stroke-width="3" marker-end="url(#arrC)"/>
+
+  <!-- Etape 1 : UNION ALL BY NAME -->
+  <rect x="374" y="95" width="225" height="150" rx="14" fill="#152238" stroke="#a78bfa" stroke-width="2.5"/>
+  <text x="486" y="130" fill="#ddd6fe" font-size="15" font-weight="800" text-anchor="middle">1. Fusion</text>
+  <text x="486" y="158" fill="#f8fafc" font-size="13.5" font-weight="700" text-anchor="middle">UNION ALL BY NAME</text>
+  <text x="486" y="186" fill="#cbd5e1" font-size="12" text-anchor="middle">Aligne par nom de colonne</text>
+  <text x="486" y="208" fill="#94a3b8" font-size="12" text-anchor="middle">Colonnes absentes → NULL</text>
+  <text x="486" y="232" fill="#fde68a" font-size="12" font-weight="700" text-anchor="middle">Total empilé : 1 140 lignes</text>
+
+  <!-- Flèche UNION -> QUALIFY -->
+  <line x1="599" y1="170" x2="646" y2="170" stroke="#38bdf8" stroke-width="3" marker-end="url(#arrC)"/>
+
+  <!-- Etape 2 : QUALIFY ROW_NUMBER -->
+  <rect x="652" y="95" width="240" height="150" rx="14" fill="#152238" stroke="#38bdf8" stroke-width="2.5"/>
+  <text x="772" y="130" fill="#7dd3fc" font-size="15" font-weight="800" text-anchor="middle">2. Dédoublonnage</text>
+  <text x="772" y="158" fill="#f8fafc" font-size="13.5" font-weight="700" text-anchor="middle">QUALIFY ROW_NUMBER() = 1</text>
+  <text x="772" y="186" fill="#cbd5e1" font-size="12" text-anchor="middle">PARTITION BY tracking_number</text>
+  <text x="772" y="208" fill="#cbd5e1" font-size="12" text-anchor="middle">ORDER BY source ('api' avant 'scrap')</text>
+  <text x="772" y="232" fill="#fda4af" font-size="12" font-weight="700" text-anchor="middle">40 doublons écartés</text>
+
+  <!-- Flèche QUALIFY -> Silver -->
+  <line x1="892" y1="170" x2="938" y2="170" stroke="#34d399" stroke-width="3.5" marker-end="url(#arrE)"/>
+
+  <!-- Résultat Silver -->
+  <rect x="944" y="95" width="212" height="150" rx="14" fill="#0f2920" stroke="#34d399" stroke-width="3"/>
+  <text x="1050" y="132" fill="#6ee7b7" font-size="16" font-weight="800" text-anchor="middle">Silver Unifié</text>
+  <text x="1050" y="166" fill="#f8fafc" font-size="22" font-weight="900" text-anchor="middle">1 100</text>
+  <text x="1050" y="190" fill="#cbd5e1" font-size="12.5" text-anchor="middle">livraisons uniques</text>
+  <text x="1050" y="222" fill="#34d399" font-size="12" font-weight="700" text-anchor="middle">livraisons.parquet</text>
+</svg>

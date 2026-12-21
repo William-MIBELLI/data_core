@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 84" width="980" height="84" font-family="Inter, Segoe UI, system-ui, sans-serif">
+  <!-- Python -->
+  <g transform="translate(0,8)">
+    <rect width="128" height="66" rx="12" fill="#111c33" stroke="#3776ab" stroke-width="1.8"/>
+    <circle cx="28" cy="27" r="9" fill="#3776ab"/><circle cx="36" cy="39" r="9" fill="#ffd43b"/>
+    <text x="82" y="38" fill="#f8fafc" font-size="13" font-weight="700" text-anchor="middle">Python 3.12</text>
+  </g>
+  <!-- SeaweedFS S3 -->
+  <g transform="translate(142,8)">
+    <rect width="136" height="66" rx="12" fill="#111c33" stroke="#f59e0b" stroke-width="1.8"/>
+    <polygon points="30,18 44,26 44,42 30,50 16,42 16,26" fill="#f59e0b" opacity="0.9"/>
+    <text x="88" y="31" fill="#fde68a" font-size="12" font-weight="800" text-anchor="middle">SeaweedFS</text>
+    <text x="88" y="47" fill="#94a3b8" font-size="10.5" text-anchor="middle">S3 · boto3</text>
+  </g>
+  <!-- DuckDB -->
+  <g transform="translate(292,8)">
+    <rect width="130" height="66" rx="12" fill="#111c33" stroke="#fff000" stroke-width="1.8"/>
+    <circle cx="30" cy="33" r="14" fill="#fff000"/>
+    <circle cx="26" cy="30" r="3" fill="#0b1120"/>
+    <polygon points="37,33 45,30 45,36" fill="#f59e0b"/>
+    <text x="85" y="38" fill="#fef08a" font-size="13.5" font-weight="800" text-anchor="middle">DuckDB</text>
+  </g>
+  <!-- Parquet -->
+  <g transform="translate(436,8)">
+    <rect width="124" height="66" rx="12" fill="#111c33" stroke="#38bdf8" stroke-width="1.8"/>
+    <rect x="16" y="19" width="7" height="28" rx="2" fill="#38bdf8"/>
+    <rect x="26" y="19" width="7" height="28" rx="2" fill="#7dd3fc"/>
+    <rect x="36" y="19" width="7" height="28" rx="2" fill="#bae6fd"/>
+    <text x="84" y="38" fill="#e0f2fe" font-size="13" font-weight="700" text-anchor="middle">Parquet</text>
+  </g>
+  <!-- PostgreSQL -->
+  <g transform="translate(574,8)">
+    <rect width="142" height="66" rx="12" fill="#111c33" stroke="#336791" stroke-width="1.8"/>
+    <ellipse cx="30" cy="33" rx="14" ry="12" fill="#336791"/>
+    <circle cx="25" cy="30" r="2.2" fill="#fff"/><path d="M 35 37 Q 42 46 36 48" stroke="#93c5fd" stroke-width="2.5" fill="none"/>
+    <text x="91" y="31" fill="#bfdbfe" font-size="12.5" font-weight="800" text-anchor="middle">PostgreSQL</text>
+    <text x="91" y="47" fill="#94a3b8" font-size="10.5" text-anchor="middle">psycopg v3</text>
+  </g>
+  <!-- FastAPI -->
+  <g transform="translate(730,8)">
+    <rect width="124" height="66" rx="12" fill="#111c33" stroke="#009688" stroke-width="1.8"/>
+    <circle cx="29" cy="33" r="14" fill="#009688"/>
+    <polygon points="31,21 22,35 29,35 27,45 36,31 29,31" fill="#ffffff"/>
+    <text x="82" y="31" fill="#5eead4" font-size="13" font-weight="800" text-anchor="middle">FastAPI</text>
+    <text x="82" y="47" fill="#94a3b8" font-size="10" text-anchor="middle">SQLModel</text>
+  </g>
+  <!-- JWT / BS4 -->
+  <g transform="translate(868,8)">
+    <rect width="108" height="66" rx="12" fill="#111c33" stroke="#fb7185" stroke-width="1.8"/>
+    <circle cx="26" cy="33" r="11" fill="none" stroke="#fb7185" stroke-width="2.5"/>
+    <circle cx="26" cy="33" r="4" fill="#fb7185"/>
+    <text x="72" y="31" fill="#fda4af" font-size="12.5" font-weight="800" text-anchor="middle">PyJWT</text>
+    <text x="72" y="47" fill="#94a3b8" font-size="10" text-anchor="middle">BS4 · req.</text>
+  </g>
+</svg>
